@@ -1,0 +1,76 @@
+﻿@model Examen_Final.Models.CalculadoraModel
+
+@{
+    ViewData["Title"] = "Calculadora";
+}
+
+<h2>Calculadora MVC</h2>
+
+<form asp-controller="Calculadora" asp-action="Calcular" method="post">
+
+    <div>
+        <label>Número 1</label><br />
+        <input asp-for="Numero1" />
+    </div>
+
+    <br />
+
+    <div>
+        <label>Número 2</label><br />
+        <input asp-for="Numero2" />
+    </div>
+
+    <br />
+
+    <div>
+        <label>Operación</label><br />
+        <select asp-for="Operacion">
+            <option value="+">Suma</option>
+            <option value="-">Resta</option>
+            <option value="*">Multiplicación</option>
+            <option value="/">División</option>
+        </select>
+    </div>
+
+    <br />
+
+    <button type="submit">Calcular</button>
+
+    <button type="button"
+            onclick="location.href='@Url.Action("Limpiar", "Calculadora")'">
+        AC
+    </button>
+
+    <button type="button"
+            onclick="location.href='@Url.Action("ExportarCSV", "Calculadora")'">
+        Exportar a CSV
+    </button>
+
+</form>
+
+<hr />
+
+@if (!string.IsNullOrEmpty(Model.Mensaje))
+{
+    <div style="color:red;font-weight:bold;">
+        @Model.Mensaje
+    </div>
+}
+
+<h3>Resultado: @Model.Resultado</h3>
+
+<h3>Historial</h3>
+
+@if (Model.Historial != null && Model.Historial.Count > 0)
+{
+    <ul>
+        @foreach (var item in Model.Historial)
+        {
+            <li>@item</li>
+        }
+    </ul>
+}
+else
+{
+    <p>No hay operaciones registradas.</p>
+}

@@ -1,0 +1,123 @@
+﻿@model Examen_Final.Models.CalculadoraModel
+
+@{
+    ViewData["Title"] = "Calculadora";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Calculadora MVC</title>
+
+    <style>
+            body {
+                font-family: Arial;
+                margin: 30px;
+            }
+
+            input, select, button {
+                padding: 8px;
+                margin: 5px;
+            }
+
+            .resultado {
+                font-size: 20px;
+                font-weight: bold;
+                color: blue;
+            }
+
+            .error {
+                color: red;
+                font-weight: bold;
+            }
+    </style>
+</head>
+<body>
+
+    <h1>Calculadora MVC</h1>
+
+    <form asp-controller="Calculadora"
+          asp-action="Calcular"
+          method="post">
+
+        <div>
+            <label>Número 1</label><br />
+            <input type="number"
+                   step="any"
+                   asp-for="Numero1" />
+        </div>
+
+        <br />
+
+        <div>
+            <label>Número 2</label><br />
+            <input type="number"
+                   step="any"
+                   asp-for="Numero2" />
+        </div>
+
+        <br />
+
+        <div>
+            <label>Operación</label><br />
+            <select asp-for="Operacion">
+                <option value="+">Suma</option>
+                <option value="-">Resta</option>
+                <option value="*">Multiplicación</option>
+                <option value="/">División</option>
+            </select>
+        </div>
+
+        <br />
+
+        <button type="submit">Calcular</button>
+
+        <button type="button"
+                onclick="window.location.href='/Calculadora/Limpiar'">
+            AC
+        </button>
+
+        <button type="button"
+                onclick="window.location.href='/Calculadora/ExportarCSV'">
+            Exportar CSV
+        </button>
+
+    </form>
+
+    <hr />
+
+    @if (!string.IsNullOrEmpty(Model.Mensaje))
+    {
+        <div class="error">
+            @Model.Mensaje
+        </div>
+    }
+
+    <h2>Resultado</h2>
+
+    <div class="resultado">
+        @Model.Resultado
+    </div>
+
+    <hr />
+
+    <h2>Historial</h2>
+
+    @if (Model.Historial.Count > 0)
+    {
+        <ul>
+            @foreach (var item in Model.Historial)
+            {
+                <li>@item</li>
+            }
+        </ul>
+    }
+    else
+    {
+        <p>No hay operaciones registradas.</p>
+    }
+
+</body>
+</html>
